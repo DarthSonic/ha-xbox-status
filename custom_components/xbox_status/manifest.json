@@ -1,0 +1,23 @@
+{
+  "domain": "xbox_status",
+  "name": "Xbox Status",
+  "after_dependencies": [
+    "frontend",
+    "http",
+    "lovelace"
+  ],
+  "categories": [
+    "media_entertainment.gaming"
+  ],
+  "codeowners": [
+    "@DarthSonic"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/DarthSonic/ha-xbox-status",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/DarthSonic/ha-xbox-status/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

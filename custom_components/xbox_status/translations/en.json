@@ -1,0 +1,330 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Shows the status of the Xbox network, as Microsoft reports it on its status page. No account and no key are needed."
+      }
+    },
+    "error": {
+      "cannot_connect": "Microsoft's status service cannot be reached. Try again later."
+    },
+    "abort": {
+      "single_instance_allowed": "Xbox Status is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "services": "Services",
+          "dashboard": "Dashboard in the sidebar"
+        },
+        "data_description": {
+          "services": "These services get a sensor and count for the overall status, the outage sensor and the reports.",
+          "dashboard": "Shows the ready-made dashboard “Xbox Status”."
+        }
+      }
+    },
+    "error": {
+      "no_service": "Choose at least one service."
+    }
+  },
+  "selector": {
+    "service": {
+      "options": {
+        "account": "Account & profile",
+        "safety": "Online safety & family",
+        "store": "Store & subscriptions",
+        "social": "Friends & social activity",
+        "sharing": "Sharing & broadcasting",
+        "devices": "Devices & networking",
+        "multiplayer": "Multiplayer",
+        "cloud_gaming": "Cloud gaming & remote play",
+        "support": "Support & services",
+        "games": "Games",
+        "apps": "Apps & mobile"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Outage"
+      }
+    },
+    "event": {
+      "reports": {
+        "name": "Reports",
+        "state_attributes": {
+          "event_type": {
+            "name": "Kind",
+            "state": {
+              "outage": "Outage",
+              "maintenance": "Maintenance",
+              "restored": "Working again"
+            }
+          },
+          "names": {
+            "name": "Services"
+          },
+          "services": {
+            "name": "Details"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "overall": {
+        "name": "Overall status",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_services": {
+            "name": "Affected services"
+          }
+        }
+      },
+      "account": {
+        "name": "Account & profile",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "safety": {
+        "name": "Online safety & family",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "store": {
+        "name": "Store & subscriptions",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "social": {
+        "name": "Friends & social activity",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "sharing": {
+        "name": "Sharing & broadcasting",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "devices": {
+        "name": "Devices & networking",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "multiplayer": {
+        "name": "Multiplayer",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "cloud_gaming": {
+        "name": "Cloud gaming & remote play",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "support": {
+        "name": "Support & services",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "games": {
+        "name": "Games",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      },
+      "apps": {
+        "name": "Apps & mobile",
+        "state": {
+          "operational": "Up and running",
+          "limited": "Limited",
+          "disrupted": "Disrupted",
+          "major_outage": "Major outage",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Affected features"
+          },
+          "incidents": {
+            "name": "Reported incidents"
+          },
+          "features": {
+            "name": "Features"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "The status of the Xbox network could not be read: {error}"
+    }
+  }
+}

@@ -1,0 +1,1772 @@
+{
+ "Status": {
+  "Overall": {
+   "State": "None",
+   "Id": 1,
+   "LastUpdated": "2026-12-23T15:05:18.3918973+00:00"
+  },
+  "SelectedScenarios": null
+ },
+ "CoreServices": [
+  {
+   "Id": 23,
+   "Name": "Konto & Profil",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35048,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Anmelden",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35053,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Anmelden bei mehreren Geräten",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35036,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Erstellen von Profilen",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Id": 13,
+   "Name": "Online-Sicherheit und Datenschutz",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35061,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Ändern der Jugendschutzeinstellungen",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35062,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Ändern von Familienmitgliedern",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Id": 22,
+   "Name": "Store & Abonnements",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35211,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Spiele kaufen",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35212,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Game Pass Spiele kaufen",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35134,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Abwärtskompatibler Spiele kaufen",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Id": 24,
+   "Name": "Freunde & Aktivitäten in sozialen Netzwerken",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35090,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Verwaltung von Freunden",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35080,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Freundesliste",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35085,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Freundschaftsvorschläge",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Id": 21,
+   "Name": "Teilen & Übertragen",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35178,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Spielclips aufzeichnen",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35182,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Spielclips hochladen",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35180,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Screenshots erstellen",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Id": 20,
+   "Name": "Geräte & Netzwerk",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35168,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Konsoleneinrichtung",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35175,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Konsolen-Updates",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35049,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Zuverlässigkeit der Verbindung",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Id": 25,
+   "Name": "Multiplayer-Spiel",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35186,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Spielersuche",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35187,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Spieleinladungen senden",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35188,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Spieleinladungen erhalten",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Id": 14,
+   "Name": "Cloud-Gaming und Remote Play",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35060,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Starten von Cloud-Spielen",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35059,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Wartezeiten",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 37710,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Remote-Wiedergabe",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Id": 26,
+   "Name": "Support & Dienste",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35247,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "XBOX-Websites",
+     "Devices": [
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35249,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "XBOX Support-Website",
+     "Devices": [
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35248,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "XBOX Support",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  }
+ ],
+ "Titles": [
+  {
+   "Id": 16,
+   "Name": "Spiele & Spielen",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35150,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Geplante Wartung",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35143,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Gespeicherte Spiele",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35139,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Spielverwaltung",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Id": 15,
+   "Name": "Apps & Mobilgeräte",
+   "Status": {
+    "Name": "None",
+    "Id": 1
+   },
+   "Scenarios": [
+    {
+     "Id": 35165,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "DVD und Blu-ray",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 38429,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Streaming von App-Inhalten",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 35056,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "OneGuide",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    },
+    {
+     "Id": 37893,
+     "Status": {
+      "Name": "None",
+      "Id": 1
+     },
+     "Name": "Zwietracht",
+     "Devices": [
+      {
+       "Id": 13,
+       "Name": "XBOX Series X"
+      },
+      {
+       "Id": 14,
+       "Name": "XBOX Series S"
+      },
+      {
+       "Id": 15,
+       "Name": "XBOX One X"
+      },
+      {
+       "Id": 16,
+       "Name": "XBOX One S"
+      },
+      {
+       "Id": 17,
+       "Name": "Cloud gaming"
+      },
+      {
+       "Id": 20,
+       "Name": "Smart TV"
+      },
+      {
+       "Id": 19,
+       "Name": "Backward compatibility"
+      },
+      {
+       "Id": 12,
+       "Name": "Android devices"
+      },
+      {
+       "Id": 11,
+       "Name": "Apple devices"
+      },
+      {
+       "Id": 8,
+       "Name": "XBOX on Windows"
+      },
+      {
+       "Id": 1,
+       "Name": "XBOX One"
+      },
+      {
+       "Id": 0,
+       "Name": "Xbox 360"
+      },
+      {
+       "Id": 2,
+       "Name": "Web services"
+      }
+     ],
+     "Incidents": [],
+     "Description": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Muestra el estado de la red de Xbox tal como Microsoft lo publica en su página de estado. No hace falta cuenta ni clave."
+      }
+    },
+    "error": {
+      "cannot_connect": "No se puede acceder al servicio de estado de Microsoft. Inténtalo más tarde."
+    },
+    "abort": {
+      "single_instance_allowed": "Xbox Status ya está configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "services": "Servicios",
+          "dashboard": "Panel en la barra lateral"
+        },
+        "data_description": {
+          "services": "Estos servicios tienen un sensor y cuentan para el estado general, el sensor de interrupción y los avisos.",
+          "dashboard": "Muestra el panel ya preparado «Xbox Status»."
+        }
+      }
+    },
+    "error": {
+      "no_service": "Elige al menos un servicio."
+    }
+  },
+  "selector": {
+    "service": {
+      "options": {
+        "account": "Cuenta y perfil",
+        "safety": "Seguridad en línea y familia",
+        "store": "Tienda y suscripciones",
+        "social": "Amigos y actividad social",
+        "sharing": "Compartir y retransmitir",
+        "devices": "Dispositivos y red",
+        "multiplayer": "Multijugador",
+        "cloud_gaming": "Juego en la nube y a distancia",
+        "support": "Soporte y servicios",
+        "games": "Juegos",
+        "apps": "Aplicaciones y móvil"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Interrupción"
+      }
+    },
+    "event": {
+      "reports": {
+        "name": "Avisos",
+        "state_attributes": {
+          "event_type": {
+            "name": "Tipo",
+            "state": {
+              "outage": "Interrupción",
+              "maintenance": "Mantenimiento",
+              "restored": "De nuevo operativo"
+            }
+          },
+          "names": {
+            "name": "Servicios"
+          },
+          "services": {
+            "name": "Detalles"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "overall": {
+        "name": "Estado general",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_services": {
+            "name": "Servicios afectados"
+          }
+        }
+      },
+      "account": {
+        "name": "Cuenta y perfil",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "safety": {
+        "name": "Seguridad en línea y familia",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "store": {
+        "name": "Tienda y suscripciones",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "social": {
+        "name": "Amigos y actividad social",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "sharing": {
+        "name": "Compartir y retransmitir",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "devices": {
+        "name": "Dispositivos y red",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "multiplayer": {
+        "name": "Multijugador",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "cloud_gaming": {
+        "name": "Juego en la nube y a distancia",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "support": {
+        "name": "Soporte y servicios",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "games": {
+        "name": "Juegos",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      },
+      "apps": {
+        "name": "Aplicaciones y móvil",
+        "state": {
+          "operational": "Operativo",
+          "limited": "Limitado",
+          "disrupted": "Con problemas",
+          "major_outage": "Interrupción grave",
+          "maintenance": "Mantenimiento"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Funciones afectadas"
+          },
+          "incidents": {
+            "name": "Incidentes notificados"
+          },
+          "features": {
+            "name": "Funciones"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "No se pudo leer el estado de la red de Xbox: {error}"
+    }
+  }
+}

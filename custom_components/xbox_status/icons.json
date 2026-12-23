@@ -1,0 +1,53 @@
+{
+  "entity": {
+    "event": {
+      "reports": {
+        "default": "mdi:bullhorn-outline"
+      }
+    },
+    "sensor": {
+      "overall": {
+        "default": "mdi:lan-check",
+        "state": {
+          "limited": "mdi:lan-pending",
+          "disrupted": "mdi:lan-disconnect",
+          "major_outage": "mdi:lan-disconnect",
+          "maintenance": "mdi:wrench-outline"
+        }
+      },
+      "account": {
+        "default": "mdi:account-circle-outline"
+      },
+      "safety": {
+        "default": "mdi:shield-account-outline"
+      },
+      "store": {
+        "default": "mdi:cart-outline"
+      },
+      "social": {
+        "default": "mdi:account-group-outline"
+      },
+      "sharing": {
+        "default": "mdi:share-variant-outline"
+      },
+      "devices": {
+        "default": "mdi:router-network"
+      },
+      "multiplayer": {
+        "default": "mdi:account-multiple-outline"
+      },
+      "cloud_gaming": {
+        "default": "mdi:cloud-outline"
+      },
+      "support": {
+        "default": "mdi:lifebuoy"
+      },
+      "games": {
+        "default": "mdi:gamepad-variant-outline"
+      },
+      "apps": {
+        "default": "mdi:apps"
+      }
+    }
+  }
+}

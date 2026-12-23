@@ -1,0 +1,330 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Affiche l’état du réseau Xbox tel que Microsoft le publie sur sa page d’état. Aucun compte ni clé n’est nécessaire."
+      }
+    },
+    "error": {
+      "cannot_connect": "Le service d’état de Microsoft est injoignable. Réessayez plus tard."
+    },
+    "abort": {
+      "single_instance_allowed": "Xbox Status est déjà configuré."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "services": "Services",
+          "dashboard": "Tableau de bord dans la barre latérale"
+        },
+        "data_description": {
+          "services": "Ces services reçoivent un capteur et comptent pour l’état général, le capteur de panne et les signalements.",
+          "dashboard": "Affiche le tableau de bord prêt à l’emploi « Xbox Status »."
+        }
+      }
+    },
+    "error": {
+      "no_service": "Choisissez au moins un service."
+    }
+  },
+  "selector": {
+    "service": {
+      "options": {
+        "account": "Compte et profil",
+        "safety": "Sécurité en ligne et famille",
+        "store": "Boutique et abonnements",
+        "social": "Amis et activité sociale",
+        "sharing": "Partage et diffusion",
+        "devices": "Appareils et réseau",
+        "multiplayer": "Multijoueur",
+        "cloud_gaming": "Cloud gaming et jeu à distance",
+        "support": "Assistance et services",
+        "games": "Jeux",
+        "apps": "Applications et mobile"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Panne"
+      }
+    },
+    "event": {
+      "reports": {
+        "name": "Signalements",
+        "state_attributes": {
+          "event_type": {
+            "name": "Type",
+            "state": {
+              "outage": "Panne",
+              "maintenance": "Maintenance",
+              "restored": "De nouveau opérationnel"
+            }
+          },
+          "names": {
+            "name": "Services"
+          },
+          "services": {
+            "name": "Détails"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "overall": {
+        "name": "État général",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_services": {
+            "name": "Services touchés"
+          }
+        }
+      },
+      "account": {
+        "name": "Compte et profil",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "safety": {
+        "name": "Sécurité en ligne et famille",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "store": {
+        "name": "Boutique et abonnements",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "social": {
+        "name": "Amis et activité sociale",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "sharing": {
+        "name": "Partage et diffusion",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "devices": {
+        "name": "Appareils et réseau",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "multiplayer": {
+        "name": "Multijoueur",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "cloud_gaming": {
+        "name": "Cloud gaming et jeu à distance",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "support": {
+        "name": "Assistance et services",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "games": {
+        "name": "Jeux",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      },
+      "apps": {
+        "name": "Applications et mobile",
+        "state": {
+          "operational": "Opérationnel",
+          "limited": "Limité",
+          "disrupted": "Perturbé",
+          "major_outage": "Panne majeure",
+          "maintenance": "Maintenance"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Fonctions touchées"
+          },
+          "incidents": {
+            "name": "Incidents signalés"
+          },
+          "features": {
+            "name": "Fonctions"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "L’état du réseau Xbox n’a pas pu être lu : {error}"
+    }
+  }
+}

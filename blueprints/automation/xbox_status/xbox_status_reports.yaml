@@ -1,0 +1,539 @@
+blueprint:
+  name: Xbox Status – outage notification
+  description: >-
+    Sends a notification when Microsoft reports an outage of a service of the Xbox network, and
+    when the service works again, on request also for maintenance. It listens to the "Reports"
+    entity of the **Xbox Status** integration.
+
+
+    Choose any mix of targets: notify entities, Companion app devices, notify actions by name
+    (for example Alexa Media, LG webOS TV, Fire TV), text-to-speech on media players, a
+    persistent notification, or your own actions. Every target is optional.
+  domain: automation
+  author: DarthSonic
+  source_url: https://github.com/DarthSonic/ha-xbox-status/blob/main/blueprints/automation/xbox_status/xbox_status_reports.yaml
+  homeassistant:
+    min_version: "2026.11.0"
+  input:
+    source:
+      name: What to report
+      icon: mdi:lan-check
+      input:
+        event_entity:
+          name: Xbox Status reports entity
+          selector:
+            entity:
+              filter:
+                - integration: xbox_status
+                  domain: event
+        services:
+          name: Services
+          description: >-
+            Only these services are reported. A service that is switched off in the options of
+            the integration is never reported.
+          default:
+            - account
+            - safety
+            - store
+            - social
+            - sharing
+            - devices
+            - multiplayer
+            - cloud_gaming
+            - support
+            - games
+            - apps
+          selector:
+            select:
+              multiple: true
+              options:
+                - label: "Account & profile"
+                  value: account
+                - label: "Online safety & family"
+                  value: safety
+                - label: "Store & subscriptions"
+                  value: store
+                - label: "Friends & social activity"
+                  value: social
+                - label: "Sharing & broadcasting"
+                  value: sharing
+                - label: "Devices & networking"
+                  value: devices
+                - label: "Multiplayer"
+                  value: multiplayer
+                - label: "Cloud gaming & remote play"
+                  value: cloud_gaming
+                - label: "Support & services"
+                  value: support
+                - label: "Games"
+                  value: games
+                - label: "Apps & mobile"
+                  value: apps
+        report_outage:
+          name: Outages
+          description: >-
+            A message when a service goes down, and one more when it gets worse and becomes a
+            major outage.
+          default: true
+          selector:
+            boolean: {}
+        report_restored:
+          name: Working again
+          description: A message when the service works again, with how long it took.
+          default: true
+          selector:
+            boolean: {}
+        report_maintenance:
+          name: Maintenance
+          description: >-
+            Also when maintenance begins. With "Working again" on, its end is reported, too.
+          default: false
+          selector:
+            boolean: {}
+        language:
+          name: Language of the notification
+          description: >-
+            The names of the affected features come from Microsoft, in the language of Home
+            Assistant.
+          default: en
+          selector:
+            select:
+              options:
+                - label: English
+                  value: en
+                - label: Deutsch
+                  value: de
+                - label: Français
+                  value: fr
+                - label: Español
+                  value: es
+                - label: Italiano
+                  value: it
+        max_features:
+          name: Most features named per service
+          default: 4
+          selector:
+            number:
+              min: 0
+              max: 20
+              mode: box
+    targets:
+      name: Where to send it
+      icon: mdi:bell-ring-outline
+      input:
+        notify_entities:
+          name: Notify entities
+          description: Newer integrations offer notify entities (notify.* in the entity list).
+          default: []
+          selector:
+            entity:
+              filter:
+                - domain: notify
+              multiple: true
+        mobile_devices:
+          name: Companion app devices
+          description: Phones and tablets with the Home Assistant app.
+          default: []
+          selector:
+            device:
+              filter:
+                - integration: mobile_app
+              multiple: true
+        notify_services:
+          name: Notify actions by name
+          description: >-
+            Names of notify actions without "notify.", for example
+            lg_webos_tv_living_room or alexa_media_kitchen_echo. They get the full text.
+          default: []
+          selector:
+            select:
+              options: []
+              multiple: true
+              custom_value: true
+        speak_services:
+          name: Notify actions that read aloud
+          description: >-
+            Notify actions of speakers, for example alexa_media_kitchen_echo. They get a short
+            text made for listening.
+          default: []
+          selector:
+            select:
+              options: []
+              multiple: true
+              custom_value: true
+        speak_data:
+          name: Extra data for the read-aloud actions
+          description: >-
+            Sent as "data" with each read-aloud action. Alexa Media needs type tts or announce;
+            empty it for services that take no extra data.
+          default:
+            type: tts
+          selector:
+            object: {}
+        tts_entity:
+          name: Text-to-speech engine
+          description: Leave empty for no speech.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: tts
+        tts_media_players:
+          name: Speakers for text-to-speech
+          default: []
+          selector:
+            entity:
+              filter:
+                - domain: media_player
+              multiple: true
+        persistent:
+          name: Persistent notification in Home Assistant
+          default: false
+          selector:
+            boolean: {}
+    advanced:
+      name: More options
+      icon: mdi:cog-outline
+      collapsed: true
+      input:
+        click_path:
+          name: Dashboard to open
+          description: >-
+            A tap on the notification of the Companion app opens this address of Home
+            Assistant.
+          default: /xbox-status
+          selector:
+            text: {}
+        mobile_channel:
+          name: Android notification channel
+          default: Xbox Status
+          selector:
+            text: {}
+        extra_conditions:
+          name: Only when
+          description: For example only when someone is home, or not at night.
+          default: []
+          selector:
+            condition: {}
+        extra_actions:
+          name: Your own actions
+          description: >-
+            Run after the notifications. Variables: title, message, message_short, event_type
+            (outage, maintenance or restored) and items (list of dicts with service, name, state,
+            features, and for outages since, estimated_end and message, for restored services
+            previous and minutes).
+          default: []
+          selector:
+            action: {}
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: event.received
+    target:
+      entity_id: !input event_entity
+    options:
+      # All kinds; the variable "items" below picks.
+      event_type: [outage, maintenance, restored]
+
+variables:
+  services: !input services
+  report_outage: !input report_outage
+  report_restored: !input report_restored
+  report_maintenance: !input report_maintenance
+  language: !input language
+  max_features: !input max_features
+  notify_entities: !input notify_entities
+  mobile_devices: !input mobile_devices
+  notify_services: !input notify_services
+  speak_services: !input speak_services
+  speak_data: !input speak_data
+  tts_entity: !input tts_entity
+  tts_media_players: !input tts_media_players
+  persistent: !input persistent
+  click_path: !input click_path
+  mobile_channel: !input mobile_channel
+  # Run by hand (Run action in the automation editor): send a test message instead.
+  is_test: "{{ trigger is not defined or trigger.to_state is not defined or trigger.to_state is none }}"
+  event_type: "{{ 'test' if is_test else trigger.to_state.attributes.event_type }}"
+  # The chosen services this report is about. The end of maintenance counts as maintenance.
+  items: >-
+    {%- set ns = namespace(found=[]) -%}
+    {%- set wanted = {'outage': report_outage, 'maintenance': report_maintenance,
+                      'restored': report_restored} -%}
+    {%- if not is_test and wanted[event_type] -%}
+      {%- for s in trigger.to_state.attributes.services | default([], true) -%}
+        {%- if s.service in services
+              and (report_maintenance or s.previous | default('') != 'maintenance') -%}
+          {%- set ns.found = ns.found + [s] -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {{ ns.found }}
+  texts: >-
+    {%- set all = {
+      'en': {
+        'outage': 'Xbox: outage',
+        'maintenance': 'Xbox: maintenance',
+        'restored': 'Xbox: working again',
+        'test': 'Xbox Status notification test',
+        'test_message': 'Reports about the Xbox network will arrive here.',
+        'after': 'after {time}',
+        'd': '{n} d',
+        'h': '{n} h',
+        'm': '{n} min',
+        'more': 'and {n} more',
+        'state_limited': 'Limited',
+        'state_disrupted': 'Disrupted',
+        'state_major_outage': 'Major outage',
+        'state_maintenance': 'Maintenance',
+        'service_account': 'Account & profile',
+        'service_safety': 'Online safety & family',
+        'service_store': 'Store & subscriptions',
+        'service_social': 'Friends & social activity',
+        'service_sharing': 'Sharing & broadcasting',
+        'service_devices': 'Devices & networking',
+        'service_multiplayer': 'Multiplayer',
+        'service_cloud_gaming': 'Cloud gaming & remote play',
+        'service_support': 'Support & services',
+        'service_games': 'Games',
+        'service_apps': 'Apps & mobile'
+      },
+      'de': {
+        'outage': 'Xbox: Störung',
+        'maintenance': 'Xbox: Wartung',
+        'restored': 'Xbox: wieder in Betrieb',
+        'test': 'Test der Xbox-Status-Benachrichtigung',
+        'test_message': 'Hier kommen die Meldungen zum Xbox-Netzwerk an.',
+        'after': 'nach {time}',
+        'd': '{n} Tg.',
+        'h': '{n} Std.',
+        'm': '{n} Min.',
+        'more': 'und {n} weitere',
+        'state_limited': 'Eingeschränkt',
+        'state_disrupted': 'Gestört',
+        'state_major_outage': 'Größerer Ausfall',
+        'state_maintenance': 'Wartung',
+        'service_account': 'Konto & Profil',
+        'service_safety': 'Online-Sicherheit & Familie',
+        'service_store': 'Store & Abos',
+        'service_social': 'Freunde & Soziales',
+        'service_sharing': 'Teilen & Übertragen',
+        'service_devices': 'Geräte & Netzwerk',
+        'service_multiplayer': 'Multiplayer',
+        'service_cloud_gaming': 'Cloud-Gaming & Remote Play',
+        'service_support': 'Support & Dienste',
+        'service_games': 'Spiele',
+        'service_apps': 'Apps & Mobilgeräte'
+      },
+      'fr': {
+        'outage': 'Xbox : panne',
+        'maintenance': 'Xbox : maintenance',
+        'restored': 'Xbox : de nouveau opérationnel',
+        'test': 'Test de la notification Xbox Status',
+        'test_message': 'Les signalements sur le réseau Xbox arriveront ici.',
+        'after': 'après {time}',
+        'd': '{n} j',
+        'h': '{n} h',
+        'm': '{n} min',
+        'more': 'et {n} autres',
+        'state_limited': 'Limité',
+        'state_disrupted': 'Perturbé',
+        'state_major_outage': 'Panne majeure',
+        'state_maintenance': 'Maintenance',
+        'service_account': 'Compte et profil',
+        'service_safety': 'Sécurité en ligne et famille',
+        'service_store': 'Boutique et abonnements',
+        'service_social': 'Amis et activité sociale',
+        'service_sharing': 'Partage et diffusion',
+        'service_devices': 'Appareils et réseau',
+        'service_multiplayer': 'Multijoueur',
+        'service_cloud_gaming': 'Cloud gaming et jeu à distance',
+        'service_support': 'Assistance et services',
+        'service_games': 'Jeux',
+        'service_apps': 'Applications et mobile'
+      },
+      'es': {
+        'outage': 'Xbox: interrupción',
+        'maintenance': 'Xbox: mantenimiento',
+        'restored': 'Xbox: de nuevo operativo',
+        'test': 'Prueba de la notificación de Xbox Status',
+        'test_message': 'Aquí llegarán los avisos sobre la red de Xbox.',
+        'after': 'tras {time}',
+        'd': '{n} d',
+        'h': '{n} h',
+        'm': '{n} min',
+        'more': 'y {n} más',
+        'state_limited': 'Limitado',
+        'state_disrupted': 'Con problemas',
+        'state_major_outage': 'Interrupción grave',
+        'state_maintenance': 'Mantenimiento',
+        'service_account': 'Cuenta y perfil',
+        'service_safety': 'Seguridad en línea y familia',
+        'service_store': 'Tienda y suscripciones',
+        'service_social': 'Amigos y actividad social',
+        'service_sharing': 'Compartir y retransmitir',
+        'service_devices': 'Dispositivos y red',
+        'service_multiplayer': 'Multijugador',
+        'service_cloud_gaming': 'Juego en la nube y a distancia',
+        'service_support': 'Soporte y servicios',
+        'service_games': 'Juegos',
+        'service_apps': 'Aplicaciones y móvil'
+      },
+      'it': {
+        'outage': 'Xbox: interruzione',
+        'maintenance': 'Xbox: manutenzione',
+        'restored': 'Xbox: di nuovo operativo',
+        'test': 'Prova della notifica di Xbox Status',
+        'test_message': 'Qui arriveranno le segnalazioni sulla rete Xbox.',
+        'after': 'dopo {time}',
+        'd': '{n} g',
+        'h': '{n} h',
+        'm': '{n} min',
+        'more': 'e altre {n}',
+        'state_limited': 'Limitato',
+        'state_disrupted': 'Con problemi',
+        'state_major_outage': 'Interruzione grave',
+        'state_maintenance': 'Manutenzione',
+        'service_account': 'Account e profilo',
+        'service_safety': 'Sicurezza online e famiglia',
+        'service_store': 'Store e abbonamenti',
+        'service_social': 'Amici e attività social',
+        'service_sharing': 'Condivisione e trasmissione',
+        'service_devices': 'Dispositivi e rete',
+        'service_multiplayer': 'Multigiocatore',
+        'service_cloud_gaming': 'Cloud gaming e gioco remoto',
+        'service_support': 'Assistenza e servizi',
+        'service_games': 'Giochi',
+        'service_apps': 'App e dispositivi mobili'
+      }
+    } -%}
+    {{ all[language] if language in all else all['en'] }}
+  title: "{{ texts[event_type] }}"
+  # One line per service: its name, how bad it is and what is affected, or how long it took.
+  lines: >-
+    {%- set ns = namespace(lines=[]) -%}
+    {%- for s in items -%}
+      {%- set line = texts['service_' ~ s.service] | default(s.name, true) -%}
+      {%- if event_type == 'restored' -%}
+        {%- if s.minutes is defined -%}
+          {%- set total = s.minutes | int(0) -%}
+          {%- set days, hours, minutes = total // 1440, total % 1440 // 60, total % 60 -%}
+          {%- set parts = [texts.d | replace('{n}', days | string)] if days else [] -%}
+          {%- set parts = parts + ([texts.h | replace('{n}', hours | string)] if hours else []) -%}
+          {%- set parts = parts + ([texts.m | replace('{n}', minutes | string)]
+              if minutes and not days or total == 0 else []) -%}
+          {%- set line = line ~ ' (' ~ texts.after | replace('{time}', parts | join(' ')) ~ ')' -%}
+        {%- endif -%}
+      {%- else -%}
+        {%- set line = line ~ ': ' ~ texts['state_' ~ s.state] -%}
+        {%- set named = s.features[:max_features | int] -%}
+        {%- set rest = s.features | count - named | count -%}
+        {%- if named -%}
+          {%- set line = line ~ ' (' ~ named | join(', ')
+              ~ (' ' ~ texts.more | replace('{n}', rest | string) if rest > 0 else '') ~ ')' -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- set ns.lines = ns.lines + [line] -%}
+    {%- endfor -%}
+    {{ ns.lines }}
+  message: "{{ texts.test_message if is_test else lines | join('\n') }}"
+  message_short: >-
+    {%- set ns = namespace(names=[]) -%}
+    {%- for s in items -%}
+      {%- set ns.names = ns.names + [texts['service_' ~ s.service] | default(s.name, true)] -%}
+    {%- endfor -%}
+    {%- if is_test -%}
+    {{ texts.test }}. {{ texts.test_message }}
+    {%- else -%}
+    {{ title }}. {{ ns.names | join(', ') }}.
+    {%- endif %}
+
+conditions:
+  - condition: template
+    value_template: "{{ is_test or items | count > 0 }}"
+  - condition: and
+    conditions: !input extra_conditions
+
+actions:
+  - alias: Notify entities
+    if:
+      - condition: template
+        value_template: "{{ notify_entities | count > 0 }}"
+    then:
+      - action: notify.send_message
+        target:
+          entity_id: "{{ notify_entities }}"
+        data:
+          title: "{{ title }}"
+          message: "{{ message }}"
+        continue_on_error: true
+
+  - alias: Companion app devices
+    repeat:
+      for_each: "{{ mobile_devices }}"
+      sequence:
+        - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+          data:
+            title: "{{ title }}"
+            message: "{{ message }}"
+            data:
+              url: "{{ click_path }}"
+              clickAction: "{{ click_path }}"
+              channel: "{{ mobile_channel }}"
+              importance: high
+              group: xbox_status
+          continue_on_error: true
+
+  - alias: Notify actions by name
+    repeat:
+      for_each: "{{ notify_services }}"
+      sequence:
+        - action: "notify.{{ repeat.item | replace('notify.', '') }}"
+          data:
+            title: "{{ title }}"
+            message: "{{ message }}"
+          continue_on_error: true
+
+  - alias: Notify actions that read aloud
+    repeat:
+      for_each: "{{ speak_services }}"
+      sequence:
+        - action: "notify.{{ repeat.item | replace('notify.', '') }}"
+          data:
+            message: "{{ message_short }}"
+            data: "{{ speak_data }}"
+          continue_on_error: true
+
+  - alias: Text-to-speech
+    if:
+      - condition: template
+        value_template: "{{ tts_entity not in ['', none] and tts_media_players | count > 0 }}"
+    then:
+      - action: tts.speak
+        target:
+          entity_id: "{{ tts_entity }}"
+        data:
+          media_player_entity_id: "{{ tts_media_players }}"
+          message: "{{ message_short }}"
+        continue_on_error: true
+
+  - alias: Persistent notification
+    if:
+      - condition: template
+        value_template: "{{ persistent }}"
+    then:
+      - action: persistent_notification.create
+        data:
+          title: "{{ title }}"
+          # Shown as Markdown: text from Microsoft stays text.
+          message: >-
+            {%- for line in ([message] if is_test else lines) %}
+            - {{ line | replace("&", "&amp;") | replace("<", "&lt;") | replace(">", "&gt;") | replace("[", "&#91;") | replace("]", "&#93;") }}
+            {%- endfor %}
+          notification_id: "xbox_status_{{ event_type }}"
+
+  - alias: Your own actions
+    choose: []
+    default: !input extra_actions

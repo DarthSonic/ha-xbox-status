@@ -1,0 +1,330 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Zeigt den Status des Xbox-Netzwerks, wie Microsoft ihn auf seiner Statusseite meldet. Dafür brauchst du kein Konto und keinen Schlüssel."
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Statusdienst von Microsoft ist nicht erreichbar. Versuche es später noch einmal."
+    },
+    "abort": {
+      "single_instance_allowed": "Xbox Status ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "services": "Dienste",
+          "dashboard": "Dashboard in der Seitenleiste"
+        },
+        "data_description": {
+          "services": "Diese Dienste bekommen einen Sensor und zählen für den Gesamtstatus, den Störungssensor und die Meldungen.",
+          "dashboard": "Zeigt das fertige Dashboard „Xbox Status“."
+        }
+      }
+    },
+    "error": {
+      "no_service": "Wähle mindestens einen Dienst."
+    }
+  },
+  "selector": {
+    "service": {
+      "options": {
+        "account": "Konto & Profil",
+        "safety": "Online-Sicherheit & Familie",
+        "store": "Store & Abos",
+        "social": "Freunde & Soziales",
+        "sharing": "Teilen & Übertragen",
+        "devices": "Geräte & Netzwerk",
+        "multiplayer": "Multiplayer",
+        "cloud_gaming": "Cloud-Gaming & Remote Play",
+        "support": "Support & Dienste",
+        "games": "Spiele",
+        "apps": "Apps & Mobilgeräte"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Störung"
+      }
+    },
+    "event": {
+      "reports": {
+        "name": "Meldungen",
+        "state_attributes": {
+          "event_type": {
+            "name": "Art",
+            "state": {
+              "outage": "Störung",
+              "maintenance": "Wartung",
+              "restored": "Wieder in Betrieb"
+            }
+          },
+          "names": {
+            "name": "Dienste"
+          },
+          "services": {
+            "name": "Einzelheiten"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "overall": {
+        "name": "Gesamtstatus",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_services": {
+            "name": "Betroffene Dienste"
+          }
+        }
+      },
+      "account": {
+        "name": "Konto & Profil",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "safety": {
+        "name": "Online-Sicherheit & Familie",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "store": {
+        "name": "Store & Abos",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "social": {
+        "name": "Freunde & Soziales",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "sharing": {
+        "name": "Teilen & Übertragen",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "devices": {
+        "name": "Geräte & Netzwerk",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "multiplayer": {
+        "name": "Multiplayer",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "cloud_gaming": {
+        "name": "Cloud-Gaming & Remote Play",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "support": {
+        "name": "Support & Dienste",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "games": {
+        "name": "Spiele",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      },
+      "apps": {
+        "name": "Apps & Mobilgeräte",
+        "state": {
+          "operational": "In Betrieb",
+          "limited": "Eingeschränkt",
+          "disrupted": "Gestört",
+          "major_outage": "Größerer Ausfall",
+          "maintenance": "Wartung"
+        },
+        "state_attributes": {
+          "affected_features": {
+            "name": "Betroffene Funktionen"
+          },
+          "incidents": {
+            "name": "Gemeldete Vorfälle"
+          },
+          "features": {
+            "name": "Funktionen"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Der Status des Xbox-Netzwerks konnte nicht gelesen werden: {error}"
+    }
+  }
+}
