@@ -284,7 +284,9 @@ class XboxStatusClient:
                 last_error = err
             if attempt < RETRIES - 1:
                 await asyncio.sleep(2**attempt)
-        raise XboxStatusError(str(last_error) or type(last_error).__name__) from last_error
+        # Without the country and language at its end: the text is in the diagnostics.
+        text = str(last_error).replace(url, STATUS_URL)
+        raise XboxStatusError(text or type(last_error).__name__) from last_error
 
     async def async_get_status(self) -> NetworkStatus:
         """The status of all services."""

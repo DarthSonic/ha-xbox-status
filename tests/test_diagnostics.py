@@ -3,11 +3,16 @@
 from __future__ import annotations
 
 import json
+from typing import Any
+from unittest.mock import AsyncMock, patch
 
+import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
+from custom_components.xbox_status.api import STATUS_URL
 from custom_components.xbox_status.diagnostics import async_get_config_entry_diagnostics
 
 from .common import FakeXbox, setup
@@ -39,3 +44,26 @@ async def test_diagnostics_without_setup(
     assert "unreachable" in diagnostics["setup"]["reason"]
     assert "services" not in diagnostics
     json.dumps(diagnostics)
+
+
+@pytest.mark.parametrize("answer", [{"status": 404}, {"status": 503}, {"exc": "timeout"}])
+async def test_reason_without_country(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    entry: MockConfigEntry,
+    answer: dict[str, Any],
+) -> None:
+    """The reason of a failed setup does not tell the country and language of the user."""
+    hass.config.country = "DE"
+    hass.config.language = "de"
+    url = f"{STATUS_URL}/DE/de-DE"
+    if "exc" in answer:
+        # As aiohttp words it.
+        answer = {"exc": TimeoutError(f"Connection timeout to host {url}")}
+    aioclient_mock.get(url, **answer)
+    with patch("custom_components.xbox_status.api.asyncio.sleep", AsyncMock()):
+        await setup(hass, entry)
+    assert aioclient_mock.call_count
+    reason = (await async_get_config_entry_diagnostics(hass, entry))["setup"]["reason"]
+    assert reason
+    assert "DE" not in reason
