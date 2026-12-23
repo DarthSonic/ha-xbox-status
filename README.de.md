@@ -28,6 +28,8 @@ Dienst meldet, vom Anmelden bis zum Cloud-Gaming, und sagt dir, wenn etwas ausf�
 
 Braucht Home Assistant 2026.11 oder neuer.
 
+**Ist das PlayStation Network gestört?** [PSN Status für Home Assistant](https://github.com/DarthSonic/ha-psn-status) zeigt den Status aller PSN-Dienste und meldet Störungen.
+
 **Welche Spiele sind neu?** [Xbox Game Pass für Home Assistant](https://github.com/DarthSonic/ha-game-pass) und [PlayStation Plus für Home Assistant](https://github.com/DarthSonic/ha-playstation-plus) zeigen neue, angekündigte und entfernte Spiele.
 
 ## Installation

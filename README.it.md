@@ -28,6 +28,8 @@ dall'accesso al cloud gaming, e ti avvisa quando qualcosa si interrompe e quando
 
 Richiede Home Assistant 2026.11 o successivo.
 
+**La PlayStation Network non funziona?** [PSN Status per Home Assistant](https://github.com/DarthSonic/ha-psn-status) mostra lo stato di tutti i servizi PSN e segnala le interruzioni.
+
 **Quali giochi sono nuovi?** [Xbox Game Pass per Home Assistant](https://github.com/DarthSonic/ha-game-pass) e [PlayStation Plus per Home Assistant](https://github.com/DarthSonic/ha-playstation-plus) mostrano i giochi nuovi, annunciati e rimossi.
 
 ## Installazione

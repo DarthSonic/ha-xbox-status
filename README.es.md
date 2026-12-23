@@ -28,6 +28,8 @@ desde el inicio de sesión hasta el juego en la nube, y te avisa cuando algo fal
 
 Requiere Home Assistant 2026.11 o posterior.
 
+**¿Está caída la PlayStation Network?** [PSN Status para Home Assistant](https://github.com/DarthSonic/ha-psn-status) muestra el estado de todos los servicios de PSN y avisa de las interrupciones.
+
 **¿Qué juegos son nuevos?** [Xbox Game Pass para Home Assistant](https://github.com/DarthSonic/ha-game-pass) y [PlayStation Plus para Home Assistant](https://github.com/DarthSonic/ha-playstation-plus) muestran los juegos nuevos, anunciados y retirados.
 
 ## Instalación

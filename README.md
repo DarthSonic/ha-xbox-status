@@ -28,6 +28,8 @@ service, from sign-in to cloud gaming, and tells you when something breaks and w
 
 Requires Home Assistant 2026.11 or later.
 
+**Is the PlayStation Network down?** [PSN Status for Home Assistant](https://github.com/DarthSonic/ha-psn-status) shows the status of every PSN service and reports outages.
+
 **Which games are new?** [Xbox Game Pass for Home Assistant](https://github.com/DarthSonic/ha-game-pass) and [PlayStation Plus for Home Assistant](https://github.com/DarthSonic/ha-playstation-plus) show new, announced and removed games.
 
 ## Installation
