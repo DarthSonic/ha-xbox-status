@@ -28,6 +28,8 @@ chaque service, de la connexion au cloud gaming, et vous prévient quand il tomb
 
 Nécessite Home Assistant 2026.11 ou plus récent.
 
+**Quels jeux sont nouveaux ?** [Xbox Game Pass pour Home Assistant](https://github.com/DarthSonic/ha-game-pass) et [PlayStation Plus pour Home Assistant](https://github.com/DarthSonic/ha-playstation-plus) affichent les jeux nouveaux, annoncés et retirés.
+
 ## Installation
 
 **Marketplace :** utilisez le premier bouton ci-dessus, ou ouvrez *Paramètres → Marketplace* et
