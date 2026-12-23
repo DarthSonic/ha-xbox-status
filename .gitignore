@@ -1,0 +1,24 @@
+# From the template ha-integration-template: change it there, not in a project.
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node (dashboard tests)
+node_modules/
+
+# Local files, not part of the repository
+.claude/
+CLAUDE.md
+.copier-answers.yml
+.worktreeinclude
+
+# Drafts of posts and pictures for promotion, kept local
+.promo/
