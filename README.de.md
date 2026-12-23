@@ -115,6 +115,9 @@ actions:
 gerade meldet: die betroffenen Funktionen, seit wann, bis wann es dauern kann, und die Geräte. Darunter stehen
 deine Dienste; ein Klick öffnet die Liste ihrer Funktionen.
 
+Steht dort stattdessen *Timeout waiting for strategy element*, war die Seite beim Einrichten schon offen, oder sie
+wurde geladen, während Home Assistant noch startete. Lade sie einmal neu; die App schließt und öffnest du neu.
+
 ![Auf dem Handy: alles in Betrieb, und eine Beispiel-Störung mit den Funktionen eines Dienstes](https://raw.githubusercontent.com/DarthSonic/ha-xbox-status/main/docs/images/phone.jpg)
 
 Dieses Dashboard lässt sich nicht bearbeiten. Für ein eigenes schalte in den Optionen *Dashboard in der

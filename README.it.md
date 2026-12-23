@@ -115,6 +115,9 @@ actions:
 questo momento: le funzioni interessate, da quando, fino a quando può durare e i dispositivi. Sotto ci sono i tuoi
 servizi; un clic apre l'elenco delle loro funzioni.
 
+Se invece compare *Timeout waiting for strategy element*, la pagina era già aperta durante la configurazione, oppure
+è stata caricata mentre Home Assistant si avviava. Ricaricala una volta; chiudi e riapri l'app.
+
 ![Su un telefono: tutto operativo, e un'interruzione di esempio con le funzioni di un servizio](https://raw.githubusercontent.com/DarthSonic/ha-xbox-status/main/docs/images/phone.jpg)
 
 Questa dashboard non si può modificare. Per averne una tua, disattiva *Dashboard nella barra laterale* nelle opzioni,

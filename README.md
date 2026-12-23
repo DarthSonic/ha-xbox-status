@@ -113,6 +113,9 @@ actions:
 right now: the affected features, since when, until when it may last, and the devices. Below are your services;
 a click opens the list of their features.
 
+If it says *Timeout waiting for strategy element* instead, the page was already open when the integration was
+set up, or it loaded while Home Assistant was still starting. Reload it once; close and reopen the app.
+
 ![On a phone: everything up and running, and an example outage with the features of a service](https://raw.githubusercontent.com/DarthSonic/ha-xbox-status/main/docs/images/phone.jpg)
 
 This dashboard cannot be edited. For one of your own, turn off *Dashboard in the sidebar* in the options, then

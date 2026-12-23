@@ -115,6 +115,9 @@ actions:
 en ce moment : les fonctions touchées, depuis quand, jusqu'à quand cela peut durer, et les appareils. En dessous, vos
 services ; un clic ouvre la liste de leurs fonctions.
 
+Si *Timeout waiting for strategy element* s'affiche à la place, la page était déjà ouverte lors de la configuration,
+ou elle a été chargée pendant le démarrage de Home Assistant. Rechargez-la une fois ; fermez et rouvrez l'application.
+
 ![Sur un téléphone : tout est opérationnel, et une panne d'exemple avec les fonctions d'un service](https://raw.githubusercontent.com/DarthSonic/ha-xbox-status/main/docs/images/phone.jpg)
 
 Ce tableau de bord n'est pas modifiable. Pour en avoir un à vous, désactivez *Tableau de bord dans la barre

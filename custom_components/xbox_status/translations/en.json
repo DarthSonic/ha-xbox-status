@@ -10,6 +10,9 @@
     },
     "abort": {
       "single_instance_allowed": "Xbox Status is already set up."
+    },
+    "create_entry": {
+      "default": "**Reload Home Assistant in the browser once**, and close and reopen the app. Then the *Xbox Status* dashboard in the sidebar works. Pages that were open before the setup do not know it yet."
     }
   },
   "options": {

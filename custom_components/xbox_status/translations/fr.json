@@ -10,6 +10,9 @@
     },
     "abort": {
       "single_instance_allowed": "Xbox Status est déjà configuré."
+    },
+    "create_entry": {
+      "default": "**Rechargez une fois Home Assistant dans le navigateur** ; fermez et rouvrez l'application. Le tableau de bord *Xbox Status* de la barre latérale fonctionne alors. Les pages ouvertes avant la configuration ne le connaissent pas encore."
     }
   },
   "options": {

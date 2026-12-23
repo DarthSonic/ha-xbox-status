@@ -10,6 +10,9 @@
     },
     "abort": {
       "single_instance_allowed": "Xbox Status è già configurato."
+    },
+    "create_entry": {
+      "default": "**Ricarica una volta Home Assistant nel browser**; chiudi e riapri l'app. Poi la dashboard *Xbox Status* nella barra laterale funziona. Le pagine aperte prima della configurazione non la conoscono ancora."
     }
   },
   "options": {

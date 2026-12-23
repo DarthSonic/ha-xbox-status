@@ -114,6 +114,9 @@ actions:
 ahora mismo: las funciones afectadas, desde cuándo, hasta cuándo puede durar y los dispositivos. Debajo están tus
 servicios; un clic abre la lista de sus funciones.
 
+Si en su lugar aparece *Timeout waiting for strategy element*, la página ya estaba abierta al configurar la
+integración, o se cargó mientras Home Assistant arrancaba. Recárgala una vez; cierra la app y vuelve a abrirla.
+
 ![En un móvil: todo operativo, y una interrupción de ejemplo con las funciones de un servicio](https://raw.githubusercontent.com/DarthSonic/ha-xbox-status/main/docs/images/phone.jpg)
 
 Este panel no se puede editar. Para tener uno propio, desactiva *Panel en la barra lateral* en las opciones y elige
