@@ -120,6 +120,8 @@ set up, or it loaded while Home Assistant was still starting. Reload it once; cl
 
 ![On a phone: everything up and running, and an example outage with the features of a service](https://raw.githubusercontent.com/DarthSonic/ha-xbox-status/main/docs/images/phone.jpg)
 
+The footer has two small links to support the project. Its *x* hides it for 30 days.
+
 This dashboard cannot be edited. For one of your own, turn off *Dashboard in the sidebar* in the options, then
 choose *Settings → Dashboards → Add dashboard → Xbox Status* (under *Community dashboards*). You adjust it in
 its raw configuration: `title` changes the title, and `sponsor: false` leaves the footer out:

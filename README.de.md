@@ -122,6 +122,9 @@ wurde geladen, während Home Assistant noch startete. Lade sie einmal neu; die A
 
 ![Auf dem Handy: alles in Betrieb, und eine Beispiel-Störung mit den Funktionen eines Dienstes](https://raw.githubusercontent.com/DarthSonic/ha-xbox-status/main/docs/images/phone.jpg)
 
+Die Fußzeile enthält zwei kleine Links zur Unterstützung des Projekts. Das *x* darin blendet sie für 30 Tage
+aus.
+
 Dieses Dashboard lässt sich nicht bearbeiten. Für ein eigenes schalte in den Optionen *Dashboard in der
 Seitenleiste* aus und wähle dann *Einstellungen → Dashboards → Dashboard hinzufügen → Xbox Status* (unter
 *Community-Dashboards*). Das passt du in seiner Rohkonfiguration an: `title` ändert den Titel, und

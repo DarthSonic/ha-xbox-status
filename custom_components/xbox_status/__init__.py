@@ -23,6 +23,7 @@ from .const import (
     SERVICE_KEYS,
     STRATEGY_FILE,
     STRATEGY_URL,
+    SUPPORT_FILE,
 )
 from .coordinator import XboxStatusConfigEntry, XboxStatusCoordinator
 from .event import reports_store
@@ -50,16 +51,18 @@ async def _async_register_frontend(hass: HomeAssistant) -> None:
     if getattr(hass, "http", None) is None or "frontend" not in hass.config.components:
         return
     integration = await async_get_integration(hass, DOMAIN)
-    path = Path(__file__).parent / "frontend" / STRATEGY_FILE
-    # The content hash in the URL makes browsers and the Companion app load a changed file at
-    # once, also when the version stays the same (a manual copy, a beta).
-    digest = await hass.async_add_executor_job(_file_digest, path)
-    url = f"{STRATEGY_URL}/{STRATEGY_FILE}"
-    # Only this file is served, not its folder.
-    await hass.http.async_register_static_paths(
-        [StaticPathConfig(url, str(path), cache_headers=False)]
-    )
-    add_extra_js_url(hass, f"{url}?v={integration.version}-{digest}")
+    folder = Path(__file__).parent / "frontend"
+    # Only these files are served, not their folder.
+    for name in (STRATEGY_FILE, SUPPORT_FILE):
+        path = folder / name
+        # The content hash in the URL makes browsers and the Companion app load a changed file
+        # at once, also when the version stays the same (a manual copy, a beta).
+        digest = await hass.async_add_executor_job(_file_digest, path)
+        url = f"{STRATEGY_URL}/{name}"
+        await hass.http.async_register_static_paths(
+            [StaticPathConfig(url, str(path), cache_headers=False)]
+        )
+        add_extra_js_url(hass, f"{url}?v={integration.version}-{digest}")
 
 
 def _file_digest(path: Path) -> str:

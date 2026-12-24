@@ -1,9 +1,9 @@
 /* Dashboard of the Xbox Status integration for Home Assistant.
  *
  * A dashboard strategy (custom:xbox-status) that builds its view from the entities of the
- * integration, and three cards: the overall status with what is reported right now, the services
- * with their features, and the footer. No other card is needed, and nothing is loaded from other
- * sites.
+ * integration, and two cards: the overall status with what is reported right now, and the services
+ * with their features. The footer comes from support-footer.js. No other card is needed, and
+ * nothing is loaded from other sites.
  *
  * Text from Microsoft (features, devices, messages) goes through esc() before it becomes HTML.
  */
@@ -11,11 +11,8 @@
 const DOMAIN = "xbox_status";
 const OVERVIEW_TYPE = "xbox-status-overview";
 const SERVICES_TYPE = "xbox-status-services";
+// The footer of the views, from support-footer.js beside this file.
 const SUPPORT_TYPE = "xbox-status-support";
-const SUPPORT_LINKS = {
-  github: "https://github.com/sponsors/DarthSonic",
-  kofi: "https://ko-fi.com/darthsonic",
-};
 // The services in the order of Microsoft's page, by the translation keys of their sensors.
 const SERVICE_ICONS = {
   account: "mdi:account-circle-outline",
@@ -68,7 +65,6 @@ const TEXT = {
     featuresOne: "1 feature",
     affected: "{n} of {total} affected",
     history: "History",
-    support: { github: "Sponsor me on GitHub", kofi: "Support me on Ko-fi" },
   },
   de: {
     title: "Xbox Status",
@@ -96,7 +92,6 @@ const TEXT = {
     featuresOne: "1 Funktion",
     affected: "{n} von {total} betroffen",
     history: "Verlauf",
-    support: { github: "Sponsor me on GitHub", kofi: "Support me on Ko-fi" },
   },
   fr: {
     title: "Xbox Status",
@@ -124,7 +119,6 @@ const TEXT = {
     featuresOne: "1 fonction",
     affected: "{n} sur {total} touchées",
     history: "Historique",
-    support: { github: "Sponsor me on GitHub", kofi: "Support me on Ko-fi" },
   },
   es: {
     title: "Xbox Status",
@@ -152,7 +146,6 @@ const TEXT = {
     featuresOne: "1 función",
     affected: "{n} de {total} afectadas",
     history: "Historial",
-    support: { github: "Sponsor me on GitHub", kofi: "Support me on Ko-fi" },
   },
   it: {
     title: "Xbox Status",
@@ -180,7 +173,6 @@ const TEXT = {
     featuresOne: "1 funzione",
     affected: "{n} su {total} interessate",
     history: "Cronologia",
-    support: { github: "Sponsor me on GitHub", kofi: "Support me on Ko-fi" },
   },
 };
 // The status page in the language of the texts.
@@ -537,74 +529,14 @@ class XboxStatusServicesCard extends XboxStatusCard {
   }
 }
 
-/* --- footer card: links to support the project ---------------------------------- */
-
-// Octicons' heart-fill (MIT, GitHub Inc.), as on the button of the README.
-const HEART =
-  "M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 " +
-  "10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 " +
-  "1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 " +
-  "1-3.433 2.48 20.11 20.11 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z";
-
-function supportHtml(T) {
-  // The two buttons of the README, drawn here: the dashboard loads nothing from other sites.
-  const link = (key, mark) =>
-    `<a class="sponsor ${key}" href="${SUPPORT_LINKS[key]}" target="_blank" ` +
-    `rel="noreferrer noopener">${mark}${esc(T.support[key])}</a>`;
-  return (
-    `<div class="support">` +
-    link("github", `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${HEART}"/></svg>`) +
-    link("kofi", icon("mdi:coffee")) +
-    `</div>`
-  );
-}
-
-const SUPPORT_STYLE = `
-  :host { display: block; }
-  .support {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-    gap: 10px 12px; padding: 18px 8px 6px; border-top: 1px solid var(--divider-color);
-  }
-  .sponsor {
-    box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px;
-    height: 30px; padding: 0 14px 0 12px; border-radius: 8px; white-space: nowrap;
-    color: #202020; text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial,
-      sans-serif;
-  }
-  .sponsor:hover { filter: brightness(1.07); }
-  .sponsor:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
-  .github { background: #ea4aaa; }
-  .github svg { width: 19px; height: 19px; fill: #fff; }
-  .kofi { background: #72a4f2; }
-  .kofi ha-icon { --mdc-icon-size: 20px; color: #fff; }
-`;
-
-class XboxStatusSupportCard extends HTMLElement {
-  setConfig(config) {
-    this._config = config || {};
-  }
-
-  set hass(hass) {
-    const T = texts(hass);
-    if (this._texts === T) return; // drawn once per language
-    this._texts = T;
-    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
-    this.shadowRoot.innerHTML = `<style>${SUPPORT_STYLE}</style>${supportHtml(T)}`;
-  }
-
-  getCardSize() {
-    return 1;
-  }
-
-  getGridOptions() {
-    return { columns: "full", rows: "auto" };
-  }
-}
-
 /* --- the strategy ----------------------------------------------------------------- */
 
 const COLUMNS = 4;
+
+function supportFooter() {
+  // As wide as the view, whatever its columns: by default a footer is 600 px wide and centred.
+  return { card: { type: `custom:${SUPPORT_TYPE}` }, max_width: 10000 };
+}
 
 class XboxStatusDashboardStrategy extends HTMLElement {
   static getCreateSuggestions(hass) {
@@ -629,14 +561,14 @@ class XboxStatusDashboardStrategy extends HTMLElement {
     } else {
       view.sections.push(wide([{ type: "markdown", content: T.setup }]));
     }
-    if (config.sponsor !== false) view.sections.push(wide([full(SUPPORT_TYPE)]));
+    if (config.sponsor !== false) view.footer = supportFooter();
     return { title: config.title || T.title, views: [view] };
   }
 }
 
 // Building blocks, for the tests of this file.
 XboxStatusOverviewCard.render = {
-  readServices, overviewHtml, serviceHtml, supportHtml, formatTime, texts, all: TEXT,
+  readServices, overviewHtml, serviceHtml, formatTime, texts, all: TEXT,
   services: Object.keys(SERVICE_ICONS), states: Object.keys(STATE_ICONS),
 };
 
@@ -647,8 +579,6 @@ const DOCUMENTATION = "https://github.com/DarthSonic/ha-xbox-status#dashboard";
 if (!customElements.get(OVERVIEW_TYPE)) {
   customElements.define(OVERVIEW_TYPE, XboxStatusOverviewCard);
   customElements.define(SERVICES_TYPE, XboxStatusServicesCard);
-  // Not in the card picker: it is the footer of the dashboard.
-  customElements.define(SUPPORT_TYPE, XboxStatusSupportCard);
   customElements.define("ll-strategy-dashboard-xbox-status", XboxStatusDashboardStrategy);
   window.customCards = window.customCards || [];
   window.customCards.push(

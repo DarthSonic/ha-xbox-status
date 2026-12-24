@@ -121,6 +121,8 @@ integración, o se cargó mientras Home Assistant arrancaba. Recárgala una vez;
 
 ![En un móvil: todo operativo, y una interrupción de ejemplo con las funciones de un servicio](https://raw.githubusercontent.com/DarthSonic/ha-xbox-status/main/docs/images/phone.jpg)
 
+El pie tiene dos pequeños enlaces para apoyar el proyecto. Su *x* lo oculta durante 30 días.
+
 Este panel no se puede editar. Para tener uno propio, desactiva *Panel en la barra lateral* en las opciones y elige
 *Ajustes → Paneles → Añadir panel → Xbox Status* (en *Paneles de control de la comunidad*). Ese se ajusta en su
 configuración en bruto: `title` cambia el título y `sponsor: false` quita el pie:

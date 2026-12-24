@@ -122,6 +122,8 @@ Se invece compare *Timeout waiting for strategy element*, la pagina era già ape
 
 ![Su un telefono: tutto operativo, e un'interruzione di esempio con le funzioni di un servizio](https://raw.githubusercontent.com/DarthSonic/ha-xbox-status/main/docs/images/phone.jpg)
 
+Il piè di pagina ha due piccoli link per sostenere il progetto. La sua *x* lo nasconde per 30 giorni.
+
 Questa dashboard non si può modificare. Per averne una tua, disattiva *Dashboard nella barra laterale* nelle opzioni,
 poi scegli *Impostazioni → Dashboard → Aggiungi dashboard → Xbox Status* (in *Dashboard della community*). Quella
 si adatta nella sua configurazione grezza: `title` cambia il titolo e `sponsor: false` toglie il piè di pagina:

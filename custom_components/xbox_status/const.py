@@ -90,6 +90,8 @@ LOCALES: Final[dict[str, str]] = {
 
 STRATEGY_URL: Final = "/xbox_status_frontend"
 STRATEGY_FILE: Final = "xbox-status-strategy.js"
+# The footer of the dashboard, a file of the template.
+SUPPORT_FILE: Final = "support-footer.js"
 STRATEGY_TYPE: Final = "custom:xbox-status"
 # The dashboard in the sidebar, at the address the dialog for a new one suggests, too.
 DASHBOARD_PATH: Final = "xbox-status"
